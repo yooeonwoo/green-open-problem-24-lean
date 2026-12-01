@@ -1,118 +1,98 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Hardy-Littlewood Bounds for {0, 1, 3} Affine Translates (Green's Open Problem 24) in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization of the Hardy-Littlewood asymptotic
-    upper and lower bounds (1/12 <= gamma <= 3/4) for the maximum number of {0, 1, 3} affine
-    translates in an n-element set of integers. Matches Green24.variants.upper_HL and
-    Green24.variants.lower_HL from google-deepmind/formal-conjectures verbatim.
+  name: Hardy-Littlewood Bounds for {0, 1, 3} Affine Translates (Green's Open Problem 24) in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization of the Hardy-Littlewood asymptotic
+    upper and lower bounds (1/12 <= gamma <= 3/4) for the maximum number of {0, 1, 3} affine translates
+    in an n-element set of integers. Matches Green24.variants.upper_HL and Green24.variants.lower_HL from
+    google-deepmind/formal-conjectures verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.CO", "math.NT"]
-  msc2020: ["11B30", "05D99"]
-
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 11B30
+  - 05D99
 sources:
-  - title: "Maximising the number of solutions to a linear equation in a set of integers"
-    authors:
-      - "James Aaronson"
-    id: "issn:0024-6093:aaronson2019"
-    type: "paper"
-    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.24"
-    relationship: "independently-proves"
-    note: >-
-      Bulletin of the London Mathematical Society 51(4) (2019), 577-594, eq. (1.2), attributing
-      the baseline bounds 1/12 <= gamma <= 3/4 to the Hardy-Littlewood rearrangement inequality
-      (Hardy and Littlewood, J. London Math. Soc. 1928). In this Lean 4 formalization, the
-      upper bound gamma <= 3/4 is proved directly via a discrete monotone L-hook chain
-      decomposition on sorted (-2)*A and 3*A giving 4 * max013AffineTranslates n <= 3 n^2 + 1,
-      and the lower bound gamma >= 1/12 is proved via an explicit sheared grid in {0, ..., n-1}
-      giving (n/3)^2 - n/3 = (1/9 - o(1)) n^2 translates (exceeding n^2 / 12 for all n >= 27).
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: Maximising the number of solutions to a linear equation in a set of integers
+  authors:
+  - James Aaronson
+  id: issn:0024-6093:aaronson2019
+  type: paper
+  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.24
+  relationship: independently-proves
+  note: Bulletin of the London Mathematical Society 51(4) (2019), 577-594, eq. (1.2), attributing the
+    baseline bounds 1/12 <= gamma <= 3/4 to the Hardy-Littlewood rearrangement inequality (Hardy and Littlewood,
+    J. London Math. Soc. 1928). In this Lean 4 formalization, the upper bound gamma <= 3/4 is proved directly
+    via a discrete monotone L-hook chain decomposition on sorted (-2)*A and 3*A giving 4 * max013AffineTranslates
+    n <= 3 n^2 + 1, and the lower bound gamma >= 1/12 is proved via an explicit sheared grid in {0, ...,
+    n-1} giving (n/3)^2 - n/3 = (1/9 - o(1)) n^2 translates (exceeding n^2 / 12 for all n >= 27).
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/24.lean"
-    relationship: "builds-on"
-    note: >-
-      Both declarations Green24.variants.upper_HL and Green24.variants.lower_HL match
-      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-      verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/24.lean
+  relationship: builds-on
+  note: Both declarations Green24.variants.upper_HL and Green24.variants.lower_HL match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves both Green24.variants.upper_HL and Green24.variants.lower_HL unconditionally without
-    sorry, native_decide, or custom axioms.
+  scope: Proves both Green24.variants.upper_HL and Green24.variants.lower_HL unconditionally without sorry,
+    native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
-        the discrete L-hook chain upper bound (159 lines) and sheared-grid lower bound
-        (83 lines) from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging,
-        and independent verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statements and the L-hook
-        monotone chain and sheared-grid constructions, enforced strict originality and
-        standard-axiom constraints, and ran independent kernel and comparator verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      discrete L-hook chain upper bound (159 lines) and sheared-grid lower bound (83 lines) from scratch;
+      coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo
+      Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statements and the L-hook
+      monotone chain and sheared-grid constructions, enforced strict originality and standard-axiom constraints,
+      and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    Both theorem declarations Green24.variants.upper_HL and Green24.variants.lower_HL match
-    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-    verbatim in namespace and type. No hypotheses were added, strengthened, or weakened.
-
+  divergences: Both theorem declarations Green24.variants.upper_HL and Green24.variants.lower_HL match
+    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace
+    and type. No hypotheses were added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "Green24.variants"
+  namespace: Green24.variants
   statements:
-    - source: "Aaronson (2019, eq. 1.2) / Hardy-Littlewood (1928) / FormalConjectures GreensOpenProblems/24.lean"
-      lean: "Green24.variants.upper_HL"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of Green24.variants.upper_HL from
-        FormalConjectures/GreensOpenProblems/24.lean; proved using only
-        [propext, Classical.choice, Quot.sound].
-    - source: "Aaronson (2019, eq. 1.2) / Hardy-Littlewood (1928) / FormalConjectures GreensOpenProblems/24.lean"
-      lean: "Green24.variants.lower_HL"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of Green24.variants.lower_HL from
-        FormalConjectures/GreensOpenProblems/24.lean; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Aaronson (2019, eq. 1.2) / Hardy-Littlewood (1928) / FormalConjectures GreensOpenProblems/24.lean
+    lean: Green24.variants.upper_HL
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of Green24.variants.upper_HL from FormalConjectures/GreensOpenProblems/24.lean;
+      proved using only [propext, Classical.choice, Quot.sound].
+  - source: Aaronson (2019, eq. 1.2) / Hardy-Littlewood (1928) / FormalConjectures GreensOpenProblems/24.lean
+    lean: Green24.variants.lower_HL
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of Green24.variants.lower_HL from FormalConjectures/GreensOpenProblems/24.lean;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
